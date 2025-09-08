@@ -22,7 +22,10 @@ export const editImage = async (images: { base64ImageData: string; mimeType: str
       },
     }));
 
-    const parts = [...imageParts, { text: prompt }];
+    // Globally enforce the output format and quality for every API call to ensure best results.
+    const fullPrompt = `${prompt} Generate the output as a PNG file with the highest possible resolution and no compression.`;
+
+    const parts = [...imageParts, { text: fullPrompt }];
 
     const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash-image-preview',
